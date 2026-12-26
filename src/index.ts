@@ -14,6 +14,9 @@ const PORT = process.env.PORT ?? 3000;
 app.use(express.json());
 
 // Routes
+app.get("/", (_req, res) => {
+  res.redirect("/dashboard");
+});
 app.use("/events", eventsRouter);
 app.use("/endpoints", endpointsRouter);
 app.use("/deliveries", deliveriesRouter);
